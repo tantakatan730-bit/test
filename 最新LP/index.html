@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伝わる × 売れる マーケティングの物語 - 高橋 七海王</title>
+    <!-- SEO対策：meta descriptionを追加 -->
+    <meta name="description" content="【月8社限定】広告費を70%削減し、予約数を2,784件増やしたWeb戦略。あなたの「伝わらない」を「売れる」に変え、ビジネスを加速させます。初回相談は無料です。">
+    <!-- FAVICONの追加：プロフェッショナルな印象を与えます -->
+    <link rel="icon" href="https://placehold.co/32x32/2563EB/FFFFFF?text=N" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.jsライブラリの読み込み（defer属性を追加） -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tone-background: #ffffff;
+            --tone-foreground: #0f172a;
+        }
+
+        /* --- FONT設定の改善：日本語フォントを追加し、可読性を向上 --- */
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--tone-background);
+            color: var(--tone-foreground);
+            /* [提案②] ベースフォントサイズをremに統一し、アクセシビリティを向上 */
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        @media (min-width: 640px) {
+            body {
+                /* sm以上では変更なし */
+            }
+        }
+
+        .text-accent-blue {
+            color: var(--tone-foreground);
+        }
+        .text-alert-red { color: #b45309; }
+        .text-bordeaux { color: #7d1935; }
+        .gold-gradient {
+            background: linear-gradient(120deg, #b45309 0%, #d97706 45%, #facc15 75%, #fef08a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .bg-accent-blue { background-color: var(--tone-background); }
+        .border-accent-blue { border-color: var(--tone-foreground); }
+        /* モバイルでのセクションパディングを調整 */
+        .section-padding { padding: 2.5rem 1rem; } /* モバイル */
+        .section-padding-sm { padding: 2rem 1rem; } /* モバイル（少し狭め） */
+        @media (min-width: 768px) {
+             .section-padding { padding: 5rem 1.5rem; } /* md以上 */
+             .section-padding-sm { padding: 4rem 1.5rem; } /* md以上 */
+        }
+
+        /* --- ヒーローセクションの背景デザイン --- */
+        .hero-section {
+            position: relative;
+            background-color: var(--tone-background);
+        }
+        .hero-section::before {
+            content: none;
+        }
+        .hero-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+         .chart-container {
+             position: relative;
+             width: 100%;
+             max-width: 600px; /* 最大幅を追加 */
+             margin-left: auto;
+             margin-right: auto;
+             height: 300px; /* 基本の高さを設定 */
+             max-height: 400px; /* 最大の高さを設定 */
+        }
+         @media (min-width: 768px) {
+             .chart-container { height: 350px; } /* md以上で高さを調整 */
+        }
+
+        /* レインボーテキストに戻す */
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .rainbow-text {
+            background: linear-gradient(270deg, #f97316, #ef4444, #6366f1, #14b8a6, #f97316);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 12s ease infinite;
+        }
+        .card-shadow { box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08); }
+
+        .cta-button, .cta-button-sub {
+            transition: transform 0.2s ease-out;
+        }
+        .cta-button:hover,
+        .cta-button-sub:hover {
+            transform: translateY(-2px);
+        }
+        .cta-button {
+            position: relative;
+            background: linear-gradient(120deg, #f97316 0%, #ef4444 25%, #6366f1 50%, #22d3ee 75%, #f97316 100%);
+            background-size: 280% 280%;
+            animation: rainbow-shift 7s ease infinite;
+            color: #ffffff !important;
+            border: none;
+            box-shadow: 0 15px 34px rgba(99, 102, 241, 0.32);
+            padding: 0.9rem 1.7rem;
+            overflow: hidden;
+        }
+        .cta-button::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 85% 0, rgba(255,255,255,0.45), transparent 62%);
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .cta-button:hover {
+            filter: brightness(1.05);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.38);
+        }
+        .cta-button:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.35), 0 20px 40px rgba(99, 102, 241, 0.42);
+        }
+        .cta-button-sub {
+            position: relative;
+            background-color: transparent;
+            color: #6366f1;
+            border: none;
+            padding: 0.85rem 1.7rem;
+            overflow: hidden;
+        }
+        .cta-button-sub::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            padding: 2px;
+            background: linear-gradient(120deg, #f97316 0%, #ef4444 25%, #6366f1 50%, #22d3ee 75%, #f97316 100%);
+            background-size: 260% 260%;
+            animation: rainbow-shift 8.5s ease infinite;
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        .cta-button-sub::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.02);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .cta-button-sub:hover {
+            color: #ffffff;
+        }
+        .cta-button-sub:hover::after {
+            opacity: 1;
+            background: linear-gradient(120deg, rgba(249,115,22,0.18), rgba(99,102,241,0.18));
+        }
+        .cta-button-sub:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3);
+        }
+        .cta-button span,
+        .cta-button-sub span {
+            color: inherit !important;
+        }
+        @keyframes rainbow-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cta-button,
+            .cta-button-sub::before {
+                animation: none !important;
+            }
+        }
+        .hero-logo {
+            width: min(45vw, 160px);
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.15));
+        }
+        .cta-gradient-button {
+            background: linear-gradient(90deg, #34d399 0%, #10b981 50%, #22d3ee 100%);
+            color: #ffffff !important;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            padding: 0.9rem 1.45rem;
+            border-radius: 9999px;
+            box-shadow: 0 14px 32px rgba(45, 212, 191, 0.32);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-gradient-button::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 75% 0, rgba(255,255,255,0.35), transparent 62%);
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .cta-gradient-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 38px rgba(45, 212, 191, 0.4);
+        }
+        .cta-gradient-button:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35), 0 18px 38px rgba(45, 212, 191, 0.45);
+        }
+        .cta-gradient-button span {
+            color: inherit !important;
+        }
+        .cta-main-label {
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.015em;
+            color: #ffffff !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            text-align: center;
+            line-height: 1.3;
+            z-index: 1;
+        }
+        .cta-subtext {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85) !important;
+            text-align: center;
+            z-index: 1;
+            line-height: 1.45;
+        }
+        .cta-underline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .cta-main-text {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: normal;
+        }
+        @media (min-width: 640px) {
+            .cta-main-label {
+                flex-direction: row;
+                font-size: 1.08rem;
+                text-align: center;
+            }
+            .cta-main-text { white-space: nowrap; }
+        }
+
+        .counter-check-icon {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+        @media (min-width: 640px) {
+            .counter-check-icon {
+                width: 2.25rem;
+                height: 2.25rem;
+            }
+        }
+
+        /* [追加] ヘッダーのスクロールアニメーション */
+        header {
+            transition: padding 0.3s ease-in-out, background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        header.scrolled {
+            padding-top: 0.5rem; padding-bottom: 0.5rem; /* py-2 */
+        }
+
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary .arrow-down { transform: rotate(180deg); }
+
+        /* 各見出しのclampを調整し、モバイルでの最小サイズを設定 */
+        /* [改善] 見出しの改行を制御 */
+        .hero-h2 { font-size: clamp(1.5rem, 7vw, 3.75rem); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; } /* min 24px */
+        .section-h2 { font-size: clamp(1.375rem, 6vw, 2.25rem); word-break: keep-all; overflow-wrap: anywhere; } /* min 22px */
+        .empathy-h2 { font-size: clamp(1.5rem, 7vw, 2.5rem); word-break: keep-all; overflow-wrap: anywhere; } /* min 24px */
+
+        .line-placeholder {
+            height: 8px;
+            background-color: var(--tone-foreground);
+            margin-bottom: 6px;
+            border-radius: 5px;
+            opacity: 0.2;
+        }
+        .line-placeholder:nth-child(even) { width: 85%; }
+        .line-placeholder:nth-child(odd) { width: 95%; }
+
+        /* [提案③] トグルスイッチのタップ領域を拡大 */
+        .toggle-label {
+            position: relative;
+            display: inline-block;
+            width: 56px; /* 少し大きく */
+            height: 32px; /* 少し大きく */
+            width: 44px; /* 縮小 */
+            height: 24px; /* 縮小 */
+        }
+        .toggle-label input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        /* iPhone風トグルスイッチのデザイン */
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--tone-background);
+            border: 2px solid var(--tone-foreground);
+            background-color: #E9E9EA !important; /* オフ時の背景色 */
+            border: none !important;
+            transition: .4s;
+            border-radius: 32px;
+            border-radius: 34px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px; /* 少し大きく */
+            width: 24px; /* 少し大きく */
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--tone-foreground);
+            height: 20px; /* 縮小 */
+            width: 20px; /* 縮小 */
+            left: 2px;
+            bottom: 2px;
+            background-color: white !important;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        input:checked + .toggle-slider {
+            background-color: var(--tone-foreground);
+            background-color: rgb(34, 197, 94) !important; /* オン時の背景色 */
+        }
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px); /* 移動距離を調整 */
+            background-color: var(--tone-background);
+            transform: translateX(20px); /* 移動距離を調整 */
+            background-color: white !important;
+        }
+
+        /* テーブルのレスポンシブ対応 */
+        @media (max-width: 768px) { /* md breakpointに変更 */
+            #project-results .responsive-table-container thead {
+                display: none; /* Hide table headers on mobile */
+            }
+            #project-results .responsive-table-container tr {
+                display: block;
+                margin-bottom: 1rem;
+                border: 1px solid rgba(15, 23, 42, 0.2); /* border */
+                border-radius: 0.75rem; /* rounded-xl */
+                overflow: hidden;
+                box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.12), 0 2px 4px -2px rgba(15, 23, 42, 0.08); /* shadow */
+            }
+            #project-results .responsive-table-container td {
+                display: block;
+                padding: 0.75rem 1rem;
+                padding-left: 50%; /* ラベル用のスペース確保 */
+                text-align: right; /* Align content to the right */
+                border-bottom: 1px solid rgba(15, 23, 42, 0.12); /* border */
+                position: relative;
+                min-height: 2.5rem; /* 最低限の高さを確保 */
+                line-height: 1.5; /* 行の高さを調整 */
+            }
+            #project-results .responsive-table-container td:last-child {
+                border-bottom: 0;
+            }
+            #project-results .responsive-table-container td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 1rem;
+                width: 45%; /* ラベルの幅を調整 */
+                padding-right: 0.5rem; /* 右側に少し余白 */
+                font-weight: 600; /* font-semibold */
+                color: rgba(15, 23, 42, 0.7); /* tone */
+                text-align: left;
+                white-space: nowrap; /* ラベルの折り返しを防ぐ */
+            }
+        }
+
+        /* [提案②] スクロールアニメーション */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Two-tone palette overrides */
+        .two-tone {
+            background-color: var(--tone-background);
+            color: var(--tone-foreground);
+        }
+        .two-tone a {
+            color: var(--tone-foreground);
+            text-decoration-color: var(--tone-foreground);
+        }
+        .two-tone a:hover {
+            text-decoration: underline;
+        }
+        .two-tone [class*="bg-"],
+        .two-tone header,
+        .two-tone footer,
+        .two-tone main,
+        .two-tone section,
+        .two-tone nav,
+        .two-tone article {
+            background-color: var(--tone-background) !important;
+        }
+        .two-tone [class*="bg-"]:hover {
+            background-color: var(--tone-background) !important;
+        }
+        .two-tone header {
+            border-bottom: 1px solid var(--tone-foreground);
+        }
+        .two-tone [class*="border-"],
+        .two-tone hr {
+            border-color: rgba(15, 23, 42, 0.2) !important;
+        }
+        .two-tone [class*="text-"],
+        .two-tone p,
+        .two-tone span,
+        .two-tone li,
+        .two-tone dt,
+        .two-tone dd,
+        .two-tone th,
+        .two-tone td {
+            color: var(--tone-foreground) !important;
+        }
+        .two-tone [class*="text-"]:hover {
+            color: var(--tone-foreground) !important;
+        }
+        .two-tone .cta-button {
+            background: linear-gradient(120deg, #f97316 0%, #ef4444 25%, #6366f1 50%, #22d3ee 75%, #f97316 100%) !important;
+            background-size: 280% 280% !important;
+            animation: rainbow-shift 7s ease infinite !important;
+            color: #ffffff !important;
+            border: none !important;
+            box-shadow: 0 15px 34px rgba(99, 102, 241, 0.32) !important;
+        }
+        .two-tone .cta-button:hover {
+            filter: brightness(1.05) !important;
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.38) !important;
+        }
+        .two-tone .cta-button-sub {
+            color: #6366f1 !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .two-tone .cta-button-sub:hover {
+            color: #ffffff !important;
+        }
+        .two-tone .bg-accent-blue {
+            background-color: var(--tone-background) !important;
+            color: var(--tone-foreground) !important;
+            border: 2px solid var(--tone-foreground);
+        }
+        .two-tone .card-shadow,
+        .two-tone .shadow,
+        .two-tone .shadow-sm,
+        .two-tone .shadow-md,
+        .two-tone .shadow-lg,
+        .two-tone .shadow-xl,
+        .two-tone .shadow-2xl,
+        .two-tone .shadow-inner {
+            box-shadow: none !important;
+        }
+        .two-tone .bg-gray-900,
+        .two-tone .bg-gray-800,
+        .two-tone .bg-slate-900,
+        .two-tone .bg-slate-800,
+        .two-tone .bg-blue-100\/80,
+        .two-tone .bg-red-100\/80,
+        .two-tone .bg-purple-100\/80 {
+            background-color: var(--tone-background) !important;
+        }
+        .two-tone .counter-check-icon {
+            color: rgb(34, 197, 94) !important;
+            stroke: rgb(34, 197, 94) !important;
+        }
+        .two-tone ::placeholder {
+            color: rgba(15, 23, 42, 0.4);
+        }
+        .limited-offer {
+            color: var(--tone-foreground);
+        }
+        .progress-track {
+            background-color: rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.2);
+        }
+        .progress-fill {
+            background-color: rgb(34, 197, 94) !important;
+            color: var(--tone-background);
+        }
+        .two-tone h3 {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        .two-tone h3::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--tone-foreground);
+        }
+
+        /* --- [追加] 実績チラ見せセクションのスタイル --- */
+        .proof-grid {
+            position: relative;
+        }
+        .timeline-item {
+            position: relative;
+        }
+        .proof-card {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* rounded-3xl */
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.08); /* shadow-lg */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .proof-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1); /* shadow-xl */
+        }
+        .proof-card-inner {
+            padding: 1.5rem; /* p-6 */
+            position: relative;
+        }
+        @media (min-width: 640px) {
+            .proof-card-inner { padding: 2rem; } /* sm:p-8 */
+        }
+        .proof-badge {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background-color: rgba(15, 23, 42, 0.05);
+            color: rgba(15, 23, 42, 0.7);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem; /* text-xs */
+            font-weight: 600; /* font-semibold */
+        }
+        .proof-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem; /* space-x-4 */
+            margin-bottom: 1rem; /* mb-4 */
+        }
+        .icon-bubble {
+            width: 3rem; height: 3rem; /* h-12 w-12 */
+            border-radius: 0.75rem; /* rounded-xl */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .icon-bubble svg { width: 1.5rem; height: 1.5rem; } /* h-6 w-6 */
+        .icon-bubble--red { background-color: rgba(244, 63, 94, 0.1); }
+        .icon-bubble--blue { background-color: rgba(59, 130, 246, 0.1); }
+        .icon-bubble--violet { background-color: rgba(139, 92, 246, 0.1); }
+        .icon-bubble--teal { background-color: rgba(20, 184, 166, 0.1); }
+
+        .proof-eyebrow {
+            font-size: 0.875rem; /* text-sm */
+            font-weight: 600; /* font-semibold */
+            color: #4b5563; /* text-gray-600 */
+        }
+        .proof-title {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 800; /* font-extrabold */
+            color: #111827; /* text-gray-900 */
+            line-height: 1.2;
+        }
+        .proof-title span {
+            font-size: 1rem; /* text-base */
+            font-weight: 700; /* font-bold */
+            color: #4b5563; /* text-gray-600 */
+            margin-left: 0.25rem;
+        }
+        .proof-result {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 700; /* font-bold */
+            color: #1f2937; /* text-gray-800 */
+            margin-top: 1rem; /* mt-4 */
+            margin-bottom: 1.5rem; /* mb-6 */
+        }
+        .proof-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem; /* gap-4 */
+            background-color: rgba(15, 23, 42, 0.03);
+            padding: 1rem; /* p-4 */
+            border-radius: 0.75rem; /* rounded-xl */
+            text-align: center;
+        }
+        .proof-metric-label { font-size: 0.75rem; color: #6b7280; font-weight: 600; }
+        .proof-metric-value { font-size: 1rem; font-weight: 700; color: #374151; margin-top: 0.25rem; }
+        .proof-metric-value.accent { color: #2563eb; } /* text-blue-600 */
+        .proof-note {
+            margin-top: 1.5rem; /* mt-6 */
+            font-size: 0.875rem; /* text-sm */
+            color: #4b5563; /* text-gray-600 */
+            border-left: 3px solid #d1d5db; /* border-gray-300 */
+            padding-left: 0.75rem; /* pl-3 */
+        }
+    </style>
+</head>
+<body class="two-tone">
+
+    <header class="bg-white/90 sticky top-0 z-50 shadow-md backdrop-blur-md">
+        <!-- [提案①] ヘッダーナビゲーションをハンバーガーメニューに変更 -->
+        <nav class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <!-- [改善] ヘッダーのロゴエリアを2行構成に再整理 -->
+            <a href="#" class="flex flex-col leading-snug two-tone">
+                <span class="text-base sm:text-lg font-black text-gray-900">「<span class="rainbow-text">伝わる</span>」に変えるWeb戦略</span>
+                <span class="text-[11px] sm:text-xs font-semibold text-gray-700 mt-0.5">
+                    高橋 七海王 <span class="text-gray-400 font-medium mx-1">｜</span>広告費70%削減・予約数2,784件を達成
+                </span>
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-4 lg:space-x-6">
+                <a href="#proof-point" class="text-sm font-bold text-gray-700 hover:text-blue-600 transition-colors">実績</a>
+                <a href="#cta" class="text-sm font-bold text-gray-700 hover:text-blue-600 transition-colors">サービス</a>
+                <a href="#profile" class="text-sm font-bold text-gray-700 hover:text-blue-600 transition-colors">私について</a>
+                <a href="#cta-final" class="bg-orange-500 text-white text-sm px-4 py-2 rounded-full hover:bg-orange-600 font-bold shadow-md transition-transform hover:scale-105">無料相談</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-blue-600 focus:outline-none p-2" aria-label="メニューを開く">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md absolute top-full left-0 w-full shadow-lg text-left">
+            <div class="flex flex-col space-y-1 p-4">
+                <a href="#proof-point" class="block py-2 px-3 rounded-md text-base font-bold text-gray-700 hover:bg-gray-100">実績</a>
+                <a href="#cta" class="block py-2 px-3 rounded-md text-base font-bold text-gray-700 hover:bg-gray-100">サービス</a>
+                <a href="#profile" class="block py-2 px-3 rounded-md text-base font-bold text-gray-700 hover:bg-gray-100">私について</a>
+                <a href="#cta-final" class="block mt-2 py-3 px-3 rounded-md text-base font-bold text-white bg-orange-500 hover:bg-orange-600 text-center">無料相談はこちら</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section text-white pt-8 pb-16 sm:pt-10 sm:pb-20 md:pt-12 md:pb-24">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <div class="flex justify-center mb-6 sm:mb-8">
+                    <img src="favicon.png" alt="ヒーロービジュアル" class="hero-logo" loading="lazy">
+                </div>
+                <p class="text-xs sm:text-base md:text-lg text-gray-300 mb-6 leading-relaxed">もし、あなたのサービスの本当の価値が、まだ誰にも届いていないとしたら？</p>
+                <h2 class="hero-h2 font-extrabold leading-tight mb-6 sm:mb-8">
+                    広告費70%削減から<br>
+                    <span class="rainbow-text">「予約2,784件」の事例も。</span>
+                </h2>
+                <p class="text-xs sm:text-base md:text-xl font-semibold mb-8 sm:mb-12 max-w-3xl mx-auto text-gray-200 leading-relaxed sm:leading-relaxed">
+                    その答えはサイトの「伝え方」と「見える順位」です。Googleマップ (31位→1位)、LP、クチコミ…顧客が本当に見ている“導線”を再設計し、あなたの価値が「顧客に響く」言葉に変換します。
+                </p>
+
+                <div class="max-w-[280px] sm:max-w-[360px] md:max-w-[420px] mx-auto">
+                    <!-- 実績カードを常時1列・コンパクト幅に統一 -->
+                    <div id="animated-counters" class="grid grid-cols-1 gap-3 sm:gap-4">
+                        <dl class="rounded-2xl border border-white/15 bg-white p-4 sm:p-5 text-center text-gray-900 shadow-lg shadow-indigo-200/50 transition duration-300 ease-in-out hover:scale-105 hover:shadow-indigo-300/60 col-span-1">
+                            <div class="mx-auto flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-red-100/80">
+                                <!-- アイコン変更: 広告費削減 -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                                </svg>
+                            </div>
+                            <dt class="mt-2 sm:mt-4 text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-bordeaux">広告費削減</dt>
+                            <dd class="mt-2 sm:mt-3 flex items-center justify-center gap-2 text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">
+                                <span class="counter rainbow-text" data-target="70" data-prefix="-" data-suffix="%">0</span>
+                                <svg class="counter-check-icon text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </dd>
+                            <p class="mt-2 sm:mt-3 text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-bordeaux">CPA ¥8,960 → ¥2,865</p>
+                        </dl>
+                        <dl class="rounded-2xl border border-white/15 bg-white p-4 sm:p-5 text-center text-gray-900 shadow-lg shadow-indigo-200/50 transition duration-300 ease-in-out hover:scale-105 hover:shadow-indigo-300/60 col-span-1">
+                            <div class="mx-auto flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-blue-100/80">
+                                <!-- アイコン変更: 予約件数 -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <dt class="mt-2 sm:mt-4 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-bordeaux">予約件数</dt>
+                            <dd class="mt-2 sm:mt-3 flex items-center justify-center gap-2 text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">
+                                <span class="counter rainbow-text" data-target="2784" data-suffix="件">0</span>
+                                <svg class="counter-check-icon text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </dd>
+                            <p class="mt-2 sm:mt-3 text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-bordeaux">32ヶ月連続で更新</p>
+                        </dl>
+                        <dl class="rounded-2xl border border-white/15 bg-white p-4 sm:p-5 text-center text-gray-900 shadow-lg shadow-indigo-200/50 transition duration-300 ease-in-out hover:scale-105 hover:shadow-indigo-300/60 col-span-1">
+                            <div class="mx-auto flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-purple-100/80">
+                                <!-- アイコン変更: Googleマップ運用 -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <dt class="mt-2 sm:mt-4 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-bordeaux">Googleマップ運用</dt>
+                            <dd class="mt-2 sm:mt-3 flex items-center justify-center gap-2 text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">
+                                <span class="counter rainbow-text" data-start="31" data-target="1" data-suffix="位">31</span>
+                                <svg class="counter-check-icon text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </dd>
+                            <p class="mt-2 sm:mt-3 text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-bordeaux">３年キープ</p>
+                        </dl>
+                    </div>
+
+                    <!-- [提案①] 残り枠表示の追加 -->
+                    <div id="limited-offer" class="limited-offer mt-8 sm:mt-12 max-w-md mx-auto text-center">
+                        <p class="font-bold text-sm sm:text-base mb-3">
+                            <span class="text-yellow-300">【月8社様 限定】</span>初回無料相談
+                        </p>
+                        <div class="flex justify-between items-center text-xs font-semibold mb-1 px-1">
+                            <span class="text-gray-400">現在の受付状況</span>
+                            <span id="progress-fraction" class="text-gray-300">0 / 8 社</span>
+                        </div>
+                        <div class="progress-track w-full rounded-full h-3.5 p-0.5">
+                            <div id="progress-bar" class="progress-fill h-full rounded-full text-center text-[10px] font-bold leading-tight transition-all duration-1000 ease-out" style="width: 0%;">
+                                <!-- JSで残り枠数を表示 -->
+                            </div>
+                        </div>
+                        <p id="progress-text" class="text-xs sm:text-sm text-gray-300 mt-2.5 font-semibold h-5">
+                            現在の受付状況を確認中...
+                        </p>
+                    </div>
+
+                    <div class="mt-8 sm:mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#project-results" class="cta-button text-sm sm:text-base md:text-lg rounded-full font-bold inline-flex items-center justify-center w-full sm:w-auto whitespace-nowrap transition-transform duration-200">
+                            <span class="mr-2 text-lg sm:text-xl">💡</span>
+                            実績を先に見る
+                        </a>
+                        <a href="#cta-final" class="cta-button-sub text-sm sm:text-base md:text-lg rounded-full font-bold inline-flex items-center justify-center w-full sm:w-auto whitespace-nowrap transition-transform duration-200">
+                            <span class="mr-2 text-lg sm:text-xl">💬</span>
+                            無料相談予約
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="empathy" class="section-padding-sm bg-gray-800 text-white">
+             <div class="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
+                <h2 class="empathy-h2 font-extrabold mb-4">反応がない。<br class="sm:hidden">でも、本当は</h2>
+                <p class="text-xs sm:text-base md:text-lg font-light leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-12">
+                    広告を出しても、反応がない。ホームページを作っても、問い合わせが来ない。<br>
+                    その静寂が、不安を煽りますよね。
+                </p>
+                <div class="bg-white text-gray-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl max-w-2xl mx-auto">
+                    <p class="text-lg sm:text-xl md:text-2xl font-extrabold leading-snug">
+                        それはあなたのサービスが<span class="text-alert-red">「悪い」</span>からではなく、
+                    </p>
+                    <p class="empathy-h2 font-black mt-4">
+                        “<span class="text-accent-blue">良さが伝わっていないだけ</span>”
+                    </p>
+                    <p class="text-xs sm:text-base md:text-lg font-bold mt-4">なんです。</p>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-bold text-center mt-8 sm:mt-12 mb-4 text-white">だから私たちは、</h3>
+                <p class="text-sm sm:text-lg md:text-xl font-semibold text-center text-gray-200">説得ではなく<span class="rainbow-text">納得と理解</span>を届ける設計にこだわります。</p>
+
+            </div>
+        </section> 
+
+        <section id="proof-point" class="section-padding-sm bg-white pb-8">
+            <div class="container mx-auto px-4 sm:px-6 max-w-5xl text-center">
+                <h2 class="section-h2 font-extrabold mb-4 flex items-center justify-center">
+                    <span class="text-gray-900">確かな成果：実績チラ見せ</span>
+                </h2> 
+                 <p class="text-sm sm:text-base text-gray-700 mb-8 sm:mb-10 font-bold">具体的な数字が、あなたの<span class="rainbow-text">未来</span>を変えます。</p>
+                <div class="proof-grid grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
+                    <div class="scroll-reveal">
+                        <div class="proof-card">
+                            <div class="proof-card-inner">
+                                <span class="proof-badge">回収業</span>
+                                <div class="proof-head">
+                                    <div class="icon-bubble icon-bubble--red">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="proof-eyebrow">MEO × レビュー導線</p>
+                                        <h3 class="proof-title">1位キープ<span>3年</span></h3>
+                                    </div>
+                                </div>
+                                <p class="proof-result">予約数 2,784件以上を継続獲得</p>
+                                <div class="proof-metrics">
+                                    <div>
+                                        <p class="proof-metric-label">Before</p>
+                                        <p class="proof-metric-value">Googleマップ21位</p>
+                                    </div>
+                                    <div>
+                                        <p class="proof-metric-label">After</p>
+                                        <p class="proof-metric-value accent">Googleマップ 1位</p>
+                                    </div>
+                                </div>
+                                <p class="proof-note">口コミ×写真の言語統一で、31位からの逆転と指名検索のブレイクスルーを実現。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-reveal">
+                        <div class="proof-card">
+                            <div class="proof-card-inner">
+                                <span class="proof-badge">エステ</span>
+                                <div class="proof-head">
+                                    <div class="icon-bubble icon-bubble--blue">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="proof-eyebrow">LINEシナリオ改善</p>
+                                        <h3 class="proof-title">+42%<span>来店率アップ</span></h3>
+                                    </div>
+                                </div>
+                                <p class="proof-result">比較離脱していた見込み客が、予約導線に戻る設計へ</p>
+                                <div class="proof-metrics">
+                                    <div>
+                                        <p class="proof-metric-label">Before</p>
+                                        <p class="proof-metric-value">来店率 低迷</p>
+                                    </div>
+                                    <div>
+                                        <p class="proof-metric-label">After</p>
+                                        <p class="proof-metric-value accent">来店率 +42%</p>
+                                    </div>
+                                </div>
+                                <p class="proof-note">不安を煽るコピーを廃止し、体験のイメージが湧く共感ストーリーでリピート率も改善。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-reveal">
+                        <div class="proof-card">
+                            <div class="proof-card-inner">
+                                <span class="proof-badge">飲食店</span>
+                                <div class="proof-head">
+                                    <div class="icon-bubble icon-bubble--violet">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="proof-eyebrow">観光客集客×UGC</p>
+                                        <h3 class="proof-title">¥924万<span>売上</span></h3>
+                                    </div>
+                                </div>
+                                <p class="proof-result">月間通話数 2,311件、海外観光客の予約が定常化</p>
+                                <div class="proof-metrics">
+                                    <div>
+                                        <p class="proof-metric-label">Before</p>
+                                        <p class="proof-metric-value">認知不足・低集客</p>
+                                    </div>
+                                    <div>
+                                        <p class="proof-metric-label">After</p>
+                                        <p class="proof-metric-value accent">検索1位・通話 2,311件</p>
+                                    </div>
+                                </div>
+                                <p class="proof-note">SNSでの体験投稿と口コミ返信を連動させ、旅行前の比較段階で「行きたい店」の第一候補に。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-reveal">
+                        <div class="proof-card">
+                            <div class="proof-card-inner">
+                                <span class="proof-badge">広告運用</span>
+                                <div class="proof-head">
+                                    <div class="icon-bubble icon-bubble--teal">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="proof-eyebrow">CPA再設計</p>
+                                        <h3 class="proof-title">約70%<span>削減</span></h3>
+                                    </div>
+                                </div>
+                                <p class="proof-result">CPA ¥8,960 → ¥2,865、同予算で獲得3倍に</p>
+                                <div class="proof-metrics">
+                                    <div>
+                                        <p class="proof-metric-label">Before</p>
+                                        <p class="proof-metric-value">CPA ¥8,960</p>
+                                    </div>
+                                    <div>
+                                        <p class="proof-metric-label">After</p>
+                                        <p class="proof-metric-value accent">CPA ¥2,865</p>
+                                    </div>
+                                </div>
+                                <p class="proof-note">訴求・クリエイティブ・導線を一気通貫で刷新し、広告費を減らしながら予約数を最大化。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- グラフ -->
+                <div class="scroll-reveal bg-gray-50/50 p-4 sm:p-8 rounded-3xl shadow-lg border border-gray-200/80 max-w-3xl mx-auto mt-12 sm:mt-16 backdrop-blur-sm">
+                     <!-- モバイルでの横幅調整 -->
+                     <div class="chart-container h-64 sm:h-80 md:h-[350px] px-2 py-4 sm:p-0">
+                         <canvas id="cpaChart"></canvas>
+                     </div>
+                     <div class="mt-6 sm:mt-8 text-center">
+                          <p class="text-lg sm:text-xl md:text-2xl font-extrabold my-2 text-gray-800">
+                               <span class="text-gray-600">CPA ¥8,960</span> → <span class="text-accent-blue font-black">¥2,865</span> <span class="text-gray-600">(約70%削減)</span>
+                          </p>
+                          <p class="text-sm sm:text-base md:text-lg font-bold mt-2 text-gray-700">同じ広告費でも、「伝え方」で成果は<span class="rainbow-text">3倍</span>になります。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Big Number代替案: パディング調整 -->
+        <section id="proof-point-alternative" class="section-padding-sm bg-white pt-0">
+            <div class="container mx-auto px-4 sm:px-6 max-w-3xl text-center">
+                <div class="bg-gray-50 rounded-3xl p-4 sm:p-8 shadow-lg border border-gray-200/80">
+                    <p class="text-base sm:text-lg font-bold text-gray-700 mb-1">顧客獲得単価（CPA）を大幅改善</p>
+                    <p class="text-xs sm:text-sm text-gray-600 mb-4 sm:mb-6">最も重要な結果を、一瞬で。</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 my-4">
+                        <div class="text-center p-3 sm:p-4 bg-white rounded-lg sm:rounded-xl shadow-md border w-full sm:w-32">
+                            <p class="text-[10px] sm:text-xs text-gray-600 font-semibold">改善前</p>
+                            <p class="text-base sm:text-xl md:text-2xl font-bold text-gray-600 mt-1">¥8,960</p>
+                        </div>
+                        <div class="text-gray-400 hidden sm:flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-8 sm:w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 13l-5 5m0 0l-5-5m5 5V6" />
+                            </svg>
+                        </div>
+                        <div class="text-gray-400 flex sm:hidden items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 13l-5 5m0 0l-5-5m5 5V6" />
+                            </svg>
+                        </div>
+                        <div class="text-center p-3 sm:p-4 bg-white rounded-lg sm:rounded-xl shadow-md border border-blue-200 w-full sm:w-32">
+                            <p class="text-[10px] sm:text-xs text-blue-600 font-semibold">改善後</p>
+                            <p class="text-base sm:text-xl md:text-2xl font-bold text-accent-blue mt-1">¥2,865</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 sm:mt-8">
+                        <p class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-accent-blue">
+                            -70<span class="text-3xl sm:text-4xl">%</span>
+                        </p>
+                        <p class="text-base sm:text-lg font-bold text-gray-800 mt-1 sm:mt-2">コスト削減</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy" class="section-padding-sm bg-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
+                <h2 class="section-h2 font-extrabold mb-4">売れる理由は「わかること」</h2>
+                <p class="text-xs sm:text-base md:text-lg text-gray-700 mb-8 sm:mb-10">人は「安いから」ではなく、<strong class="text-accent-blue">“理解できたから”</strong>買います。</p>
+                <div class="max-w-3xl mx-auto space-y-3 sm:space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3 text-center text-xs sm:text-sm">
+                        <div class="bg-gray-100 p-2 sm:p-3 md:p-4 rounded-lg shadow-sm">他と何が違う？</div>
+                        <div class="bg-gray-100 p-2 sm:p-3 md:p-4 rounded-lg shadow-sm">自分にどう役立つ？</div>
+                        <div class="bg-gray-100 p-2 sm:p-3 md:p-4 rounded-lg shadow-sm">どんな想い？</div>
+                        <div class="bg-gray-100 p-2 sm:p-3 md:p-4 rounded-lg shadow-sm">不安内容解消</div>
+                        <div class="bg-gray-100 p-2 sm:p-3 md:p-4 rounded-lg shadow-sm">悩みに共感できる</div>
+                        <div class="bg-gray-100 p-2 sm:p-3 md:p-4 rounded-lg shadow-sm">解決策がここにある</div>
+                    </div>
+                </div>
+                <p class="text-sm sm:text-lg md:text-xl font-bold mt-8 sm:mt-10">説得ではなく、<span class="rainbow-text">“納得と理解”</span>が人を動かす。</p>
+            </div>
+        </section>
+
+        <section id="lp-comparison" class="section-padding-sm bg-gray-50 border-t border-b border-gray-200">
+            <div class="container mx-auto px-4 sm:px-6 max-w-5xl">
+                <h2 class="section-h2 font-extrabold text-center mb-4">一瞬でわかる、「伝わる」と「伝わらない」の差</h2>
+                <p class="text-xs sm:text-base text-center text-gray-700 mb-8 sm:mb-10 max-w-2xl mx-auto">あなたのサービスは<br class="sm:hidden">どちらのLPで紹介されていますか？</p>
+                <div class="grid md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl border-2 border-red-300 shadow-lg">
+                        <div class="text-center mb-4">
+                            <h3 class="text-base sm:text-lg md:text-xl font-bold text-red-600">これでは、伝わらない…</h3>
+                            <p class="text-[10px] sm:text-xs text-gray-600">（よくあるLPの例）</p>
+                        </div>
+                        <div class="bg-gray-100 p-3 sm:p-4 rounded-lg border border-gray-200">
+                            <h4 class="text-sm sm:text-base font-bold text-gray-800">当社の画期的なソリューション</h4>
+
+                            <button class="w-full mt-4 bg-gray-300 text-gray-500 py-2 rounded-lg cursor-not-allowed text-xs sm:text-sm">お問い合わせ</button>
+                        </div>
+                        <ul class="mt-4 text-[10px] sm:text-xs md:text-sm space-y-1 sm:space-y-2 text-red-700">
+                            <li class="flex items-start"><span class="mr-1 sm:mr-2 font-bold">×</span>専門用語が多く、自分に関係あるか不明</li>
+                            <li class="flex items-start"><span class="mr-1 sm:mr-2 font-bold">×</span>メリットが抽象的で、具体的にどうなるか想像できない</li>
+                            <li class="flex items-start"><span class="mr-1 sm:mr-2 font-bold">×</span>次に何をすればいいのか、導線がわかりにくい</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-4 sm:p-6 rounded-2xl border-2 border-blue-500 shadow-2xl">
+                        <div class="text-center mb-4">
+                            <h3 class="text-base sm:text-lg md:text-xl font-bold text-accent-blue">これなら、伝わる！</h3>
+                            <p class="text-[10px] sm:text-xs text-gray-600">（私が制作するLPの例）</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 sm:p-4 rounded-lg border border-blue-200">
+                            <h4 class="text-sm sm:text-base font-bold text-blue-800">たった3分で、あなたの〇〇の悩みを解決</h4>
+                            <div class="mt-3 space-y-2">
+                                <div class="bg-green-200 text-green-800 text-[10px] sm:text-xs font-semibold p-2 sm:p-3 rounded-lg text-center">「専門用語」をお客様の言葉に</div>
+                                <div class="bg-green-200 text-green-800 text-[10px] sm:text-xs font-semibold p-2 sm:p-3 rounded-lg text-center">一瞬でわかるビジュアル</div>
+                                <div class="grid grid-cols-2 gap-1 sm:gap-2">
+                                    <div class="bg-green-100 text-green-800 text-[9px] sm:text-xs font-semibold p-1.5 sm:p-2 rounded-lg flex items-center justify-center">✅ 信頼実績</div>
+                                    <div class="bg-green-100 text-green-800 text-[9px] sm:text-xs font-semibold p-1.5 sm:p-2 rounded-lg flex items-center justify-center">📈 予約導線</div>
+                                    <div class="bg-green-100 text-green-800 text-[9px] sm:text-xs font-semibold p-1.5 sm:p-2 rounded-lg flex items-center justify-center">❤️ 共感メッセージ</div>
+                                    <div class="bg-green-100 text-green-800 text-[9px] sm:text-xs font-semibold p-1.5 sm:p-2 rounded-lg flex items-center justify-center">📞 行動ボタン</div>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-accent-blue text-white py-2 rounded-lg font-bold shadow-md hover:bg-blue-700 text-xs sm:text-sm">無料で資料を見てみる</button>
+                        </div>
+                        <ul class="mt-4 text-[10px] sm:text-xs md:text-sm space-y-1 sm:space-y-2 text-blue-800">
+                            <li class="flex items-start"><span class="text-accent-blue mr-1 sm:mr-2 font-bold">✓</span>具体的な数字と写真で、自分ごととして捉えられる</li>
+                            <li class="flex items-start"><span class="text-accent-blue mr-1 sm:mr-2 font-bold">✓</span>一目で得られる未来（ベネフィット）がわかる</li>
+                            <li class="flex items-start"><span class="text-accent-blue mr-1 sm:mr-2 font-bold">✓</span>行動を促す、明確で魅力的なボタンがある</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="customer-journey" class="section-padding-sm bg-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-5xl">
+                <div class="text-center mb-8 sm:mb-12">
+                    <h2 class="section-h2 font-extrabold text-gray-900 mb-4">"広告"だけを信じるユーザーはいません。</h2>
+                    <p class="text-xs sm:text-base text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                        ユーザーはLP(広告)を見た後、必ずGoogleマップやSNSで「本物の声」を探し、比較検討します。その"LPの外側"の導線こそが、予約の最後の決め手です。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 rounded-2xl card-shadow border border-gray-200 transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                        <div class="mx-auto mb-3 sm:mb-4 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118L2.05 10.1c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-gray-800 text-center mb-2 sm:mb-3">Googleマップのクチコミ</h3>
+                        <blockquote class="text-xs sm:text-sm text-gray-700 mb-3 sm:mb-4 italic border-l-4 border-gray-200 pl-3 sm:pl-4 py-1">
+                            「私と同じ悩みだ…」<br>
+                            「おお、この人は解消できてる！」
+                        </blockquote>
+                        <p class="text-sm sm:text-base font-bold text-gray-800 text-center mt-auto">
+                            → この<span class="text-accent-blue">「共感」</span>が不安を取り除きます。
+                        </p>
+                    </div>
+
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 rounded-2xl card-shadow border border-gray-200 transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                        <div class="mx-auto mb-3 sm:mb-4 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V4a2 2 0 012-2h8a2 2 0 012 2v4z" /></svg>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-gray-800 text-center mb-2 sm:mb-3">SNSのユーザー投稿(UGC)</h3>
+                        <blockquote class="text-xs sm:text-sm text-gray-700 mb-3 sm:mb-4 italic border-l-4 border-gray-200 pl-3 sm:pl-4 py-1">
+                            「あ！気になってたメニューだ！」<br>
+                            「この店の雰囲気、良さそう」
+                        </blockquote>
+                        <p class="text-sm sm:text-base font-bold text-gray-800 text-center mt-auto">
+                            → この<span class="text-accent-blue">「追体験」</span>が未来を見せます。
+                        </p>
+                    </div>
+
+                   <div class="scroll-reveal bg-white p-4 sm:p-6 rounded-2xl card-shadow border border-gray-200 transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                        <div class="mx-auto mb-3 sm:mb-4 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-gray-800 text-center mb-2 sm:mb-3">比較サイト・Q&A</h3>
+                        <blockquote class="text-xs sm:text-sm text-gray-700 mb-3 sm:mb-4 italic border-l-4 border-gray-200 pl-3 sm:pl-4 py-1">
+                            「見積もりで悩んだけど…」<br>
+                            「ここはしつこい営業がないんだ！」
+                        </blockquote>
+                        <p class="text-sm sm:text-base font-bold text-gray-800 text-center mt-auto">
+                            → この<span class="text-accent-blue">「安心感」</span>が最後の決め手です。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal mt-12 sm:mt-16 bg-blue-50 border-t-4 border-blue-500 rounded-2xl p-6 sm:p-8 md:p-10 shadow-lg">
+                    <h3 class="text-lg sm:text-xl md:text-3xl font-extrabold text-gray-900 text-center"> 
+                        これら<span class="text-accent-blue">「LPの外側」</span>の体験こそが、<br class="sm:hidden">本当の<span class="rainbow-text">"予約導線"</span>です。
+                    </h3>
+                    <p class="text-xs sm:text-base text-gray-700 max-w-2xl mx-auto mt-4 text-center leading-relaxed">
+                        私たちは、広告(LP)だけを最適化しません。クチコミ、SNS、Googleマップ…<br>顧客が触れる可能性のある全ての体験を「伝わる物語」として一貫して設計・改善します。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- トグルスイッチセクション：パディング調整 -->
+        <section id="lp-comparison-proposals" class="section-padding-sm bg-gray-100 border-t-2 border-dashed">
+            <div class="container mx-auto px-4 sm:px-6 max-w-5xl">
+                <div>
+                     <!-- ヘッダーテキスト修正 & パディング調整 -->
+                     <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-center mb-6 sm:mb-8">「伝わる」と「伝わらない」を体感する</h3>
+                     <div class="max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-lg border">
+                         <!-- [改善] 説明文の文字色を濃く -->
+                         <p class="text-center text-sm sm:text-base text-gray-700 mb-6">スイッチで比較！「伝わる」表現の効果</p>
+                         <div class="space-y-4 sm:space-y-5" id="toggle-section">
+                             <div class="flex justify-between items-center" data-key="keyword">
+                                 <div class="transition-all duration-300 mr-4">
+                                     <p class="font-bold text-xs sm:text-lg text-gray-500" data-before="専門用語が多くて不明瞭…">専門用語が多くて不明瞭…</p>
+                                     <p class="font-bold text-xs sm:text-lg rainbow-text hidden" data-after="「専門用語」をお客様の言葉に">「専門用語」をお客様の言葉に</p>
+                                 </div>
+                                 <label class="toggle-label flex-shrink-0"><input type="checkbox"> <span class="toggle-slider"></span></label>
+                             </div>
+                             <div class="flex justify-between items-center" data-key="visual">
+                                 <div class="transition-all duration-300 mr-4">
+                                     <p class="font-bold text-xs sm:text-lg text-gray-500" data-before="情報過多で退屈な見た目…">情報過多で退屈な見た目…</p>
+                                     <p class="font-bold text-xs sm:text-lg rainbow-text hidden" data-after="一瞬でわかるビジュアル">一瞬でわかるビジュアル</p>
+                                 </div>
+                                 <label class="toggle-label flex-shrink-0"><input type="checkbox"> <span class="toggle-slider"></span></label>
+                             </div>
+                             <div class="flex justify-between items-center" data-key="proof">
+                                 <div class="transition-all duration-300 mr-4">
+                                     <p class="font-bold text-xs sm:text-lg text-gray-500" data-before="信頼できる根拠が不明…">信頼できる根拠が不明…</p>
+                                     <p class="font-bold text-xs sm:text-lg rainbow-text hidden" data-after="✅ 信頼実績を提示">✅ 信頼実績を提示</p>
+                                 </div>
+                                 <label class="toggle-label flex-shrink-0"><input type="checkbox"> <span class="toggle-slider"></span></label>
+                             </div>
+                             <div class="flex justify-between items-center" data-key="cta">
+                                 <div class="transition-all duration-300 mr-4">
+                                     <p class="font-bold text-xs sm:text-lg text-gray-500" data-before="次は何をすれば良い？">次は何をすれば良い？</p>
+                                     <p class="font-bold text-xs sm:text-lg rainbow-text hidden" data-after="📈 明確な予約導線">📈 明確な予約導線</p>
+                                 </div>
+                                 <label class="toggle-label flex-shrink-0"><input type="checkbox"> <span class="toggle-slider"></span></label>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </section>
+
+        <section id="testimonials" class="section-padding-sm bg-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-5xl">
+                <h2 class="section-h2 font-extrabold text-center mb-8 sm:mb-10">📣 逆転の物語（お客様の声）</h2>
+                <!-- [LPO提案2] お客様の声をストーリー形式に強化 -->
+                <div class="space-y-12">
+                    <!-- ケース1: 不用品回収業 -->
+                    <div class="scroll-reveal bg-gray-50 p-4 sm:p-6 rounded-2xl card-shadow border grid md:grid-cols-5 gap-6">
+                        <div class="md:col-span-3">
+                            <p class="font-bold text-accent-blue text-sm">CASE 1: 不用品回収業（広島県）</p>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 mt-1">「新規の電話が鳴り止みません」</h3>
+                            <blockquote class="mt-3 text-gray-700 leading-relaxed text-sm md:text-base italic border-l-4 border-gray-200 pl-4">
+                                “素人にも分かりやすく、こちらの意図を汲み取ってくれる。高橋さんは、まさに伴走者です。Googleマップで1位を獲ってから、本当に変わりました。”
+                            </blockquote>
+                        </div>
+                        <div class="md:col-span-2 bg-white p-4 rounded-lg border shadow-inner">
+                            <p class="text-xs font-bold text-gray-500">BEFORE</p>
+                            <p class="font-semibold text-red-600">Googleマップ21位。広告費だけが消えていく日々…</p>
+                            <p class="text-center text-2xl my-1 text-gray-300">&darr;</p>
+                            <p class="text-xs font-bold text-accent-blue">AFTER</p>
+                            <p class="font-semibold text-accent-blue">1位を3年キープ。予約数2,784件を達成。</p>
+                        </div>
+                    </div>
+                    <!-- ケース2: エステサロン -->
+                    <div class="scroll-reveal bg-gray-50 p-4 sm:p-6 rounded-2xl card-shadow border grid md:grid-cols-5 gap-6">
+                        <div class="md:col-span-3">
+                            <p class="font-bold text-accent-blue text-sm">CASE 2: 痩身エステサロン（大阪府）</p>
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-800 mt-1">「リピート率が明らかに向上しました」</h3>
+                            <blockquote class="mt-3 text-gray-700 leading-relaxed text-sm md:text-base italic border-l-4 border-gray-200 pl-4">
+                                “ここまで親身に相談に乗ってくれるとは…。広告費を削減できただけでなく、LINEからの予約が増え、お客様がリピートしてくれるようになりました。”
+                            </blockquote>
+                        </div>
+                        <div class="md:col-span-2 bg-white p-4 rounded-lg border shadow-inner">
+                            <p class="text-xs font-bold text-gray-500">BEFORE</p>
+                            <p class="font-semibold text-red-600">新規顧客が定着せず、高額な広告費に悩む…</p>
+                            <p class="text-center text-2xl my-1 text-gray-300">&darr;</p>
+                            <p class="text-xs font-bold text-accent-blue">AFTER</p>
+                            <p class="font-semibold text-accent-blue">来店率+42%。LINE経由のリピート顧客が増加。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="profile" class="section-padding-sm bg-gray-50 border-t">
+            <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+                <h2 class="section-h2 font-extrabold text-center mb-8 sm:mb-10">🤝 私について</h2>
+                <div class="bg-white p-6 sm:p-8 rounded-2xl card-shadow border md:flex md:items-center md:gap-8">
+                    <div class="md:flex-grow text-center md:text-left">
+                        <p class="text-base md:text-lg font-bold text-accent-blue mb-3">「結果が出ないのは、良さが伝わっていないだけ」</p>
+                        <p class="text-xs sm:text-sm md:text-base leading-relaxed text-gray-700">
+                            この信念のもと、7年以上にわたり現場で成果を追求してきました。広島の不用品回収業者様をGoogleマップ検索1位に導き3年間キープ、大阪のエステサロン様の来店率を42%向上させるなど、多岐にわたる業界で「伝える力」を武器に実績を上げています。
+                        </p>
+                        <div class="mt-4 sm:mt-6 bg-blue-50 border-l-4 border-accent-blue p-3 sm:p-4 rounded-r-lg text-left">
+                            <h4 class="font-bold text-gray-800 text-sm sm:text-base">現場主義へのこだわり</h4>
+                            <p class="text-xs sm:text-sm text-gray-700 mt-2 leading-relaxed">
+                                私の支援はオンラインだけではありません。実際にあなたの会社へ訪れ、サービスを体験し、営業担当者様からクロージングの秘訣を伺います。<strong>本当の答えは、常に現場にある</strong>からです。その「生きた情報」をウェブに反映させてこそ、真の成果が生まれると信じています。
+                            </p>
+                        </div>
+
+                        <!-- [提案③] 実績タイムラインの追加 -->
+                        <div class="mt-6 sm:mt-8 text-left">
+                            <h4 class="font-bold text-gray-800 text-sm sm:text-base mb-4">主な実績の軌跡</h4>
+                            <div class="relative border-l-2 border-blue-200 pl-5 sm:pl-6 space-y-6">
+                                <div class="relative">
+                                    <div class="absolute -left-5 sm:-left-[34px] top-1 w-4 h-4 bg-blue-500 rounded-full border-4 border-white"></div>
+                                    <p class="text-xs sm:text-sm font-bold text-accent-blue">2021年〜現在</p>
+                                    <p class="text-sm sm:text-base font-semibold text-gray-800">不用品回収業（広島）にてGoogleマップ1位を3年間キープ</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-5 sm:-left-[34px] top-1 w-4 h-4 bg-blue-500 rounded-full border-4 border-white"></div>
+                                    <p class="text-xs sm:text-sm font-bold text-accent-blue">2022年</p>
+                                    <p class="text-sm sm:text-base font-semibold text-gray-800">痩身エステ（大阪）の来店率を42%向上</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-5 sm:-left-[34px] top-1 w-4 h-4 bg-blue-500 rounded-full border-4 border-white"></div>
+                                    <p class="text-xs sm:text-sm font-bold text-accent-blue">2023年</p>
+                                    <p class="text-sm sm:text-base font-semibold text-gray-800">飲食店（沖縄）にて海外観光客の集客に成功、売上924万円を達成</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="project-results" class="section-padding-sm bg-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-5xl">
+                <h2 class="section-h2 font-extrabold text-center mb-8 sm:mb-10">
+                    <span class="text-xl sm:text-2xl mr-2">💡</span> 結果を出したプロジェクト
+                </h2>
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border md:border-0 md:shadow-none md:rounded-none">
+                     <div class="responsive-table-container">
+                        <table class="w-full text-xs sm:text-sm text-left">
+                            <thead class="bg-gray-50 border-b">
+                                <tr>
+                                    <th class="px-3 sm:px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">項目</th>
+                                    <th class="px-3 sm:px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">Before</th>
+                                    <th class="px-3 sm:px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">After</th>
+                                    <th class="px-3 sm:px-6 py-3 font-semibold text-gray-600 uppercase tracking-wider">主な成果</th>
+                                </tr>
+                            </thead>
+                            <tbody class="md:divide-y md:divide-gray-200">
+                                <tr class="border-b md:border-b-0">
+                                    <td data-label="項目" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-bold text-gray-800">不用品回収（広島）</td>
+                                    <td data-label="Before" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-gray-500">検索21位</td>
+                                    <td data-label="After" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-bold text-accent-blue">1位キープ3年</td>
+                                    <td data-label="主な成果" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-black text-red-500">予約数 2,784件以上</td>
+                                </tr>
+                                <tr class="border-b md:border-b-0">
+                                    <td data-label="項目" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-bold text-gray-800">痩身エステ（大阪）</td>
+                                    <td data-label="Before" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-gray-500">来店率低迷</td>
+                                    <td data-label="After" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-bold text-accent-blue">来店率 +42%</td>
+                                    <td data-label="主な成果" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-black text-red-500">来店率+42%UP</td>
+                                </tr>
+                                <tr class="border-b md:border-b-0">
+                                    <td data-label="項目" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-bold text-gray-800">飲食店（沖縄）</td>
+                                    <td data-label="Before" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-gray-500">低認知</td>
+                                    <td data-label="After" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-bold text-accent-blue">検索1位・通話 2,311件</td>
+                                    <td data-label="主な成果" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-black text-red-500">売上 ¥924万</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="項目" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-bold text-gray-800">広告運用（全体）</td>
+                                    <td data-label="Before" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-gray-500">CPA ¥8,960</td>
+                                    <td data-label="After" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-bold text-accent-blue">CPA ¥2,865</td>
+                                    <td data-label="主な成果" class="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap font-black text-red-500">約70%削減・成果3倍</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="text-[10px] sm:text-xs text-gray-700 text-center mt-4">
+                    ※上記はクライアント様の許可を得て共有している一例です。守秘義務の観点から、専門的な詳細情報は伏せております。
+                </p>
+            </div>
+        </section>
+
+        <section id="cases" class="section-padding-sm bg-gray-50 border-t">
+            <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+                <h2 class="section-h2 font-extrabold text-center mb-2">📖 逆転劇の舞台裏へ</h2>
+                <p class="text-xs sm:text-sm text-gray-700 text-center mb-8 sm:mb-10 max-w-2xl mx-auto">ここでは、実績のほんの一部ですが、<br class="sm:hidden">どのように課題を解決したのか、そのプロセスをご紹介します。</p>
+                <div class="space-y-8 sm:space-y-12 max-w-3xl mx-auto">
+                    <!-- [提案①] レイアウト変更 -->
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 md:p-8 rounded-2xl card-shadow border grid md:grid-cols-2 md:gap-8 items-center">
+                        <div class="text-center md:order-2">
+                            <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold mb-4 sm:mb-6">🏆 事例①：不用品回収</h3>
+                            <div class="bg-red-50 border-l-4 border-alert-red p-3 sm:p-4 rounded-lg">
+                                <p class="font-bold text-gray-700 text-sm sm:text-base">課題</p>
+                                <p class="text-sm sm:text-base md:text-lg font-bold text-alert-red">Googleマップ21位。予約が入らず広告費だけが消えていく…。</p>
+                            </div>
+                        </div>
+                        <div class="text-center my-4 md:hidden"><svg class="w-6 h-6 sm:w-8 sm:h-8 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg></div>
+                        <div class="bg-blue-50 border-t-4 border-accent-blue p-4 sm:p-6 rounded-lg md:order-1">
+                            <p class="font-bold text-center text-gray-700 text-sm sm:text-base">解決策 → <span class="text-accent-blue">成果</span></p>
+                            <div class="bg-white mt-4 p-3 sm:p-4 rounded-lg shadow-md border text-center">
+                                <p class="text-base sm:text-xl md:text-2xl font-bold my-1 sm:my-2">Googleマップ 21位 → <span class="rainbow-text">1位</span></p>
+                                <p class="text-base sm:text-xl md:text-2xl font-bold"><span class="rainbow-text">📞 予約数 2,784件以上</span></p>
+                                <p class="text-xs sm:text-sm text-gray-600 mt-2 sm:mt-3"><strong>戦略：</strong>専門用語をやめ、「親切で早い」という顧客の言葉でGBPとLPを統一。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 md:p-8 rounded-2xl card-shadow border grid md:grid-cols-2 md:gap-8 items-center">
+                        <div class="text-center">
+                            <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold mb-4 sm:mb-6">🏆 事例②：痩身エステ</h3>
+                            <div class="bg-red-50 border-l-4 border-alert-red p-3 sm:p-4 rounded-lg">
+                                <p class="font-bold text-gray-700 text-sm sm:text-base">課題</p>
+                                <p class="text-sm sm:text-base md:text-lg font-bold text-alert-red">新規顧客がリピートしない。高額な広告費に見合わない…。</p>
+                            </div>
+                        </div>
+                        <div class="text-center my-4 md:hidden"><svg class="w-6 h-6 sm:w-8 sm:h-8 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg></div>
+                        <div class="bg-blue-50 border-t-4 border-accent-blue p-4 sm:p-6 rounded-lg">
+                            <p class="font-bold text-center text-gray-700 text-sm sm:text-base">解決策 → <span class="text-accent-blue">成果</span></p>
+                            <div class="grid md:grid-cols-2 gap-4 items-stretch mt-4">
+                                <div class="bg-white p-3 sm:p-4 rounded-lg border h-full flex flex-col">
+                                    <h4 class="font-bold mb-2 text-sm sm:text-base">何を変えたのか？</h4>
+                                    <p class="text-[10px] sm:text-xs text-gray-500 mb-1 sm:mb-2">不安を煽るコピー</p>
+                                    <p class="text-xs sm:text-sm text-red-500 line-through">"このままでは手遅れに…！"</p>
+                                    <p class="text-xl sm:text-2xl text-center my-1 sm:my-2">&darr;</p>
+                                    <p class="text-[10px] sm:text-xs text-gray-500 mb-1 sm:mb-2">共感を生むコピーへ</p>
+                                    <p class="text-xs sm:text-sm text-accent-blue font-semibold">"あなたのペースで、理想の自分へ"</p>
+                                </div>
+                                <div class="bg-white p-4 sm:p-6 rounded-lg text-center border shadow-md h-full flex flex-col justify-center">
+                                    <p class="text-gray-700 font-semibold text-xs sm:text-sm">来店率</p>
+                                    <p class="text-3xl sm:text-4xl md:text-5xl font-extrabold rainbow-text my-1 sm:my-1">+42%</p>
+                                    <p class="text-gray-700 font-semibold text-xs sm:text-sm">改善</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 md:p-8 rounded-2xl card-shadow border grid md:grid-cols-2 md:gap-8 items-center">
+                        <div class="text-center md:order-2">
+                            <h3 class="text-lg sm:text-xl md:text-2xl font-extrabold mb-4 sm:mb-6">🏆 事例③：飲食店</h3>
+                            <div class="bg-red-50 border-l-4 border-alert-red p-3 sm:p-4 rounded-lg">
+                                <p class="font-bold text-gray-700 text-sm sm:text-base">課題</p>
+                                <p class="text-sm sm:text-base md:text-lg font-bold text-alert-red">観光客に存在が知られていない。海外からの集客が弱い…。</p>
+                            </div>
+                        </div>
+                        <div class="text-center my-4 md:hidden"><svg class="w-6 h-6 sm:w-8 sm:h-8 text-gray-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg></div>
+                        <div class="bg-blue-50 border-t-4 border-accent-blue p-4 sm:p-6 rounded-lg md:order-1">
+                            <p class="font-bold text-center text-gray-700 text-sm sm:text-base">解決策 → <span class="text-accent-blue">成果</span></p>
+                            <div class="grid md:grid-cols-2 gap-4 items-stretch mt-4">
+                                <div class="bg-white p-3 sm:p-4 rounded-lg border h-full">
+                                    <h4 class="font-bold mb-2 text-sm sm:text-base">何を変えたのか？</h4>
+                                    <ul class="space-y-1 sm:space-y-2 text-xs sm:text-sm">
+                                        <li class="flex items-start"><span class="text-accent-blue mr-2">✓</span><span>観光客の検索意図に合わせたクリエイティブ</span></li>
+                                        <li class="flex items-start"><span class="text-accent-blue mr-2">✓</span><span>海外客にも響く、丁寧な口コミ返信</span></li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 sm:p-6 rounded-lg text-center border shadow-md h-full flex flex-col justify-center">
+                                    <p class="text-gray-700 font-semibold text-xs sm:text-sm">売上</p>
+                                    <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold rainbow-text my-1">¥924万</p>
+                                    <p class="text-gray-700 font-semibold text-xs sm:text-sm">達成</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 戦略と手法セクションの改善 -->
+        <section id="methodology" class="section-padding-sm bg-gray-100 border-t border-b">
+            <div class="container mx-auto px-4 sm:px-6 max-w-5xl">
+                <h2 class="section-h2 font-extrabold text-center mb-8 sm:mb-10">🔑 成果を生むための戦略と手法</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 rounded-2xl card-shadow border flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-800">伝わる設計の3本柱</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">動画・画像・文章を組み合わせ、サービスの価値が直感的に伝わるコンテンツを設計します。</p>
+                        </div>
+                    </div>
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 rounded-2xl card-shadow border flex items-start gap-4 sm:mt-0">
+                        <div class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-800">検索意図の完全な理解</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">ユーザーがどんな言葉で、何を求めているのかを分析し、「今すぐ客」に響くキーワード戦略を立てます。</p>
+                        </div>
+                    </div>
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 rounded-2xl card-shadow border flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-800">Googleマップ × LP連携</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">マップで「見つけてもらい」、LPで「納得してもらう」。一貫したメッセージでユーザーを予約まで導きます。</p>
+                        </div>
+                    </div>
+                    <div class="scroll-reveal bg-white p-4 sm:p-6 rounded-2xl card-shadow border flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-800">AI × 人の手</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1">AIによる高速なデータ分析と、人でしか生み出せない「心に響く言葉」を組み合わせ、最高のクリエイティブを追求します。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EFOセクション -->
+        <section id="efo-importance" class="section-padding-sm bg-white">
+             <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+                 <h2 class="section-h2 font-extrabold text-center mb-4">スマホでの「あと少し」が命取り</h2>
+                 <!-- 文言修正 -->
+                 <p class="text-xs sm:text-base text-center text-gray-700 mb-6">魅力的な<span class="font-bold text-gray-800">ページ</span>で興味を持っても、最後の入力フォームで「面倒だな…」と感じさせては意味がありません。</p>
+                 <p class="text-sm sm:text-base text-center text-red-600 font-bold mb-8">特にスマホでは、<span class="text-lg">たった1つの不要な項目</span>が離脱の原因になります。</p>
+
+                 <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl card-shadow border md:flex md:items-start md:gap-8">
+                     <div class="md:flex-grow mb-6 md:mb-0">
+                         <h3 class="text-lg sm:text-xl font-bold mb-4">その入力、本当に必要ですか？</h3>
+                         <p class="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+                             「あとでPCからやろう」と思ったユーザーのほとんどは戻ってきません。
+                         </p>
+                         <!-- 文言修正 -->
+                         <p class="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed mb-6"> 
+                             入力項目は<strong class="text-accent-blue">必要最低限</strong>に。タップしやすいボタン、わかりやすいエラー表示など、モバイルでのストレスを徹底的に排除することが、<strong class="text-red-500">予約来客への最後のひと押し</strong>になります。
+                         </p>
+                         <!-- 文言修正 -->
+                         <p class="text-sm sm:text-base font-bold text-white bg-accent-blue p-3 sm:p-4 rounded-lg inline-block shadow-md">
+                             入力フォームの最適化は必須です。
+                         </p>
+                     </div>
+                     <div class="md:w-1/2 md:flex-shrink-0">
+                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                             <div class="relative overflow-hidden bg-white p-4 sm:p-5 rounded-xl shadow-lg border border-red-200 flex flex-col">
+                                 <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-400 via-red-200 to-orange-200"></span>
+                                 <div class="absolute -top-16 -right-10 w-32 h-32 bg-red-200/40 rounded-full blur-2xl"></div>
+                                 <div class="relative z-10">
+                                     <div class="flex items-center justify-between">
+                                         <h4 class="text-sm font-bold text-gray-800 flex items-center"><span class="mr-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-white text-xs font-bold">NG</span>Before：離脱するフォーム</h4>
+                                         <span class="text-[10px] font-semibold text-red-600 bg-red-100 px-2 py-0.5 rounded-full">入力12項目</span>
+                                     </div>
+                                     <p class="text-[11px] text-gray-500 mt-2">長くて複雑。スマホではスクロールだけで疲れてしまいます。</p>
+                                     <div class="space-y-2 mt-4 text-left">
+                                         <div class="flex flex-col">
+                                             <label class="text-[11px] font-semibold text-gray-500">会社名（必須）</label>
+                                             <input disabled class="mt-1 w-full rounded-lg border border-red-200 bg-red-50/70 px-3 py-2 text-[11px] text-gray-400" value="株式会社サンプルテック">
+                                         </div>
+                                         <div class="flex flex-col">
+                                             <label class="text-[11px] font-semibold text-gray-500">住所（都道府県から丁目まで）</label>
+                                             <input disabled class="mt-1 w-full rounded-lg border border-red-200 bg-red-50/70 px-3 py-2 text-[11px] text-gray-400" value="東京都港区芝公園1-1-1 ○○ビル7F">
+                                         </div>
+                                         <div class="grid grid-cols-2 gap-2">
+                                             <div class="flex flex-col">
+                                                 <label class="text-[11px] font-semibold text-gray-500">FAX番号</label>
+                                                 <input disabled class="mt-1 w-full rounded-lg border border-red-200 bg-red-50/70 px-3 py-2 text-[11px] text-gray-400" value="03-1234-5678">
+                                             </div>
+                                             <div class="flex flex-col">
+                                                 <label class="text-[11px] font-semibold text-gray-500">決裁予定時期</label>
+                                                 <select disabled class="mt-1 w-full rounded-lg border border-red-200 bg-red-50/70 px-3 py-2 text-[11px] text-gray-400">
+                                                     <option>未定</option>
+                                                 </select>
+                                             </div>
+                                         </div>
+                                         <div class="flex flex-col">
+                                             <label class="text-[11px] font-semibold text-gray-500">御社の課題（800文字以内）</label>
+                                             <textarea disabled rows="3" class="mt-1 w-full rounded-lg border border-red-200 bg-red-50/70 px-3 py-2 text-[11px] leading-snug text-gray-400">詳細をたっぷり記入してください…</textarea>
+                                         </div>
+                                     </div>
+                                     <ul class="mt-4 text-[11px] text-red-600 space-y-1">
+                                         <li class="flex items-start"><span class="mr-1 font-bold">×</span>優先度の低い項目まで必須。途中離脱率が68%</li>
+                                         <li class="flex items-start"><span class="mr-1 font-bold">×</span>入力エラーが目立たず、再入力で二重のストレス</li>
+                                         <li class="flex items-start"><span class="mr-1 font-bold">×</span>確認チェックが3つ並び、完了ボタンが視界に入らない</li>
+                                     </ul>
+                                     <button class="mt-4 bg-gray-200 text-gray-500 py-2 rounded-lg font-semibold cursor-not-allowed border border-gray-300">送信する</button>
+                                 </div>
+                             </div>
+                             <div class="relative overflow-hidden bg-white p-4 sm:p-5 rounded-xl shadow-xl border border-blue-200 flex flex-col">
+                                 <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 via-blue-400 to-sky-400"></span>
+                                 <div class="absolute -bottom-16 -left-10 w-36 h-36 bg-blue-100/60 rounded-full blur-2xl"></div>
+                                 <div class="relative z-10">
+                                     <div class="flex items-center justify-between">
+                                         <h4 class="text-sm font-bold text-accent-blue flex items-center"><span class="mr-2 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white text-xs font-bold">OK</span>After：成約するフォーム</h4>
+                                         <span class="text-[10px] font-semibold text-green-600 bg-green-100 px-2 py-0.5 rounded-full">質問3つ</span>
+                                     </div>
+                                     <p class="text-[11px] text-gray-500 mt-2">最初の接点は30秒で完了。詳細はヒアリングで深掘りします。</p>
+                                     <form class="space-y-3 mt-4 text-left">
+                                         <div class="flex flex-col">
+                                             <label class="text-[11px] font-semibold text-gray-600">お名前</label>
+                                             <input disabled class="mt-1 w-full rounded-lg border border-blue-200 bg-white px-3 py-2 text-[12px] text-gray-700 shadow-sm focus-visible:ring-2 focus-visible:ring-blue-400" placeholder="高橋 七海王" value="高橋 七海王">
+                                         </div>
+                                         <div class="flex flex-col">
+                                             <label class="text-[11px] font-semibold text-gray-600">ご連絡先（電話 or メール）</label>
+                                             <input disabled class="mt-1 w-full rounded-lg border border-blue-200 bg-white px-3 py-2 text-[12px] text-gray-700 shadow-sm" placeholder="sample@example.com" value="sample@example.com">
+                                         </div>
+                                         <div class="flex flex-col">
+                                             <label class="text-[11px] font-semibold text-gray-600">相談したいこと</label>
+                                             <textarea disabled rows="3" class="mt-1 w-full rounded-lg border border-blue-200 bg-white px-3 py-2 text-[12px] text-gray-700 shadow-sm leading-snug" placeholder="例：広告費が高くCPAが改善しない。">広告費が高くCPAが改善しない。</textarea>
+                                         </div>
+                                     </form>
+                                     <div class="mt-4 space-y-2">
+                                         <div class="flex items-center text-[11px] text-green-600 font-semibold">
+                                             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                             48時間以内にヒアリング日程をご提案
+                                         </div>
+                                         <div class="flex items-center text-[11px] text-green-600 font-semibold">
+                                             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                             入力は氏名・連絡先・相談内容だけ
+                                         </div>
+                                         <div class="flex items-center text-[11px] text-green-600 font-semibold">
+                                             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                             スマホでも1画面で完結。離脱率32% → 8%へ
+                                         </div>
+                                     </div>
+                                     <button class="mt-4 w-full cta-gradient-button">
+                                         <span class="cta-main-label">
+                                             <span class="cta-main-text">今すぐ30秒で相談する</span>
+                                         </span>
+                                         <span class="cta-subtext">ご相談者の<span class="font-bold text-white">82%</span>が1分以内の回答に満足</span>
+                                     </button>
+                                     <p class="mt-2 text-[10px] text-gray-500 text-center">情報が外部に転送されることはありません。安全な環境でやり取りします。</p>
+                                </div>
+                            </div>
+                        </div>
+                     </div>
+                 </div>
+             </div>
+         </section>
+
+        <!-- 料金シミュレーター -->
+        <section id="simulation" class="section-padding-sm bg-gray-800 text-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-3xl text-center">
+                <h2 class="section-h2 font-extrabold mb-4">もし、あなたの広告費が<span class="rainbow-text">70%削減</span>されたら？</h2>
+                <p class="text-xs sm:text-base text-gray-300 mb-8 sm:mb-10">簡単なシミュレーションで、未来の成果を体験してみましょう。</p>
+                <div class="bg-white text-gray-800 p-6 sm:p-8 rounded-2xl shadow-2xl max-w-2xl mx-auto">
+                    <div class="mb-6">
+                        <label for="ad-cost" class="block text-sm sm:text-base font-bold text-gray-700 mb-2">現在の毎月の広告費を入力してください</label>
+                        <div class="relative">
+                            <input type="number" id="ad-cost" class="w-full px-4 py-3 text-lg sm:text-xl font-bold border-2 border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="例: 500000" step="10000">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-lg font-bold text-gray-500">円</span>
+                        </div>
+                    </div>
+
+                    <div id="simulation-result" class="hidden mt-6 bg-blue-50 p-4 sm:p-6 rounded-xl border-t-4 border-blue-500">
+                        <p class="text-base sm:text-lg font-bold text-gray-700">シミュレーション結果</p>
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+                            <div class="bg-white p-4 rounded-lg shadow">
+                                <p class="text-xs sm:text-sm text-gray-500 font-semibold">年間削減額</p>
+                                <p id="saved-amount" class="text-2xl sm:text-3xl font-black text-accent-blue mt-1">¥0</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow">
+                                <p class="text-xs sm:text-sm text-gray-500 font-semibold">その費用で獲得できる予約数</p>
+                                <p id="potential-leads" class="text-2xl sm:text-3xl font-black text-red-600 mt-1">0件</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4 text-center">※CPA ¥2,865で計算した場合の理論値です。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEO成果シミュレーター -->
+        <section id="meo-simulation" class="section-padding-sm bg-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-3xl text-center">
+                <h2 class="section-h2 font-extrabold mb-4">もし、あなたのビジネスが<br class="sm:hidden">Googleマップで<span class="rainbow-text">1位</span>になったら？</h2>
+                <p class="text-xs sm:text-base text-gray-700 mb-8 sm:mb-10">簡単な入力で、MEO対策がもたらす未来を覗いてみましょう。</p>
+                <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl shadow-lg border max-w-2xl mx-auto text-left">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <div>
+                            <label for="meo-industry" class="block text-xs sm:text-sm font-bold text-gray-700 mb-2">あなたの業種を選択</label>
+                            <select id="meo-industry" class="w-full px-3 py-2 text-base border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <option value="recycle" data-base-imp="5000" data-base-cvr="0.03">不用品回収</option>
+                                <option value="restaurant" data-base-imp="15000" data-base-cvr="0.02">飲食店</option>
+                                <option value="salon" data-base-imp="8000" data-base-cvr="0.025">美容サロン・エステ</option>
+                                <option value="clinic" data-base-imp="10000" data-base-cvr="0.015">クリニック・整体</option>
+                                <option value="other" data-base-imp="7000" data-base-cvr="0.01">その他</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="meo-rank" class="block text-xs sm:text-sm font-bold text-gray-700 mb-2">現在のGoogleマップ順位</label>
+                            <input type="number" id="meo-rank" class="w-full px-3 py-2 text-base border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="例: 21" value="21">
+                        </div>
+                        <div class="sm:col-span-2">
+                             <label for="meo-ppu" class="block text-xs sm:text-sm font-bold text-gray-700 mb-2">平均の客単価 (1人あたり)</label>
+                             <div class="relative">
+                                <input type="number" id="meo-ppu" class="w-full px-3 py-2 text-base border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="例: 3500" value="3500" step="500">
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-base font-bold text-gray-500">円</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="meo-simulation-result" class="hidden mt-6 bg-blue-900 text-white p-4 sm:p-6 rounded-xl shadow-inner">
+                        <p class="text-base sm:text-lg font-bold text-center">シミュレーション結果</p>
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+                            <div class="bg-blue-800/50 p-3 rounded-lg">
+                                <p class="text-xs sm:text-sm text-blue-200 font-semibold">月間表示回数</p>
+                                <p id="meo-impressions" class="text-xl sm:text-2xl font-bold text-white mt-1">0回</p>
+                            </div>
+                            <div class="bg-blue-800/50 p-3 rounded-lg">
+                                <p class="text-xs sm:text-sm text-blue-200 font-semibold">月間通話数</p>
+                                <p id="meo-calls" class="text-xl sm:text-2xl font-bold text-white mt-1">0件</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-white text-gray-800 p-4 rounded-lg text-center shadow-inner">
+                            <p class="text-sm sm:text-base font-bold text-accent-blue">期待できる月間売上アップ</p>
+                            <p id="meo-revenue" class="text-2xl sm:text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500 mt-1">約 ¥0</p>
+                        </div>
+                        <p class="text-xs text-blue-300 mt-4 text-center">※通話からの成約率を25%と仮定した理論値です。実際の成果を保証するものではありません。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="section-padding-sm bg-white border-t">
+            <div class="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
+                <h2 class="section-h2 font-extrabold mb-4 text-gray-900">🤝 お助けできること</h2>
+                <p class="text-xs sm:text-base text-gray-700 mb-8 sm:mb-10 font-bold">「<span class="rainbow-text">伝える → 興味を持たせる → 行動させる</span>」まで、全て一貫サポート。</p>
+                <div class="space-y-4 sm:space-y-6">
+                    <div class="bg-gray-100 p-4 sm:p-6 rounded-2xl border border-gray-200">
+                        <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-gray-800">1. Web集客の課題</h3>
+                        <p class="text-xs sm:text-sm text-gray-700 mt-1">広告費が高い、新規顧客が来ない…</p>
+                        <div class="mt-3 sm:mt-4 grid sm:grid-cols-2 gap-3 sm:gap-4 text-left">
+                            <div class="bg-white p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 shadow-sm"><h4 class="font-bold text-accent-blue text-sm sm:text-base">📈 広告運用</h4><p class="text-xs text-gray-700 mt-1">獲得単価(CPA)を平均70%削減し、費用対効果を最大化します。</p></div>
+                            <div class="bg-white p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 shadow-sm"><h4 class="font-bold text-accent-blue text-sm sm:text-base">🗺️ Googleマップ(MEO)</h4><p class="text-xs text-gray-700 mt-1">予約<span class="font-bold text-accent-blue">2,784件</span>を達成した1位キープ戦略で、安定した来店数を確保します。</p></div>
+                        </div>
+                    </div>
+                     <div class="bg-gray-100 p-4 sm:p-6 rounded-2xl border border-gray-200">
+                        <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-gray-800">2. Webサイト・クリエイティブの課題</h3>
+                        <p class="text-xs sm:text-sm text-gray-700 mt-1">サイトからの問い合わせがない、デザインが古い…</p>
+                        <div class="mt-3 sm:mt-4 grid sm:grid-cols-2 gap-3 sm:gap-4 text-left">
+                            <div class="bg-white p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 shadow-sm"><h4 class="font-bold text-accent-blue text-sm sm:text-base">💻 サイト・LP制作</h4><p class="text-xs text-gray-700 mt-1">検索意図を反映し、顧客が思わず行動する「売れるページ」を制作。</p></div>
+                            <div class="bg-white p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 shadow-sm"><h4 class="font-bold text-accent-blue text-sm sm:text-base">🎬 クリエイティブ制作</h4><p class="text-xs text-gray-700 mt-1">サービス価値が一瞬で伝わる、動画・画像を制作し離脱率を改善。</p></div>
+                            <div class="bg-white p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 shadow-sm"><h4 class="font-bold text-accent-blue text-sm sm:text-base">🎨 チラシ・名刺制作</h4><p class="text-xs text-gray-700 mt-1">Webと一貫したブランドイメージで、オフラインでの機会も逃しません。</p></div>
+                             <div class="bg-white p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 shadow-sm"><h4 class="font-bold text-accent-blue text-sm sm:text-base">✨ ブランディング</h4><p class="text-xs text-gray-700 mt-1">サービスの魂を形に。心に残るブランド名やロゴをデザインします。</p></div>
+                        </div>
+                    </div>
+                     <div class="bg-gray-100 p-4 sm:p-6 rounded-2xl border border-gray-200">
+                        <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-gray-800">3. 顧客との関係構築</h3>
+                        <p class="text-xs sm:text-sm text-gray-700 mt-1">リピートしない、オンラインで売れない…</p>
+                        <div class="mt-3 sm:mt-4 grid sm:grid-cols-2 gap-3 sm:gap-4 text-left">
+                            <div class="bg-white p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 shadow-sm"><h4 class="font-bold text-accent-blue text-sm sm:text-base">🛒 Instagram・D2C</h4><p class="text-xs text-gray-700 mt-1">原価150円の商品で年間137万円売上げたノウハウでECを支援。</p></div>
+                            <div class="bg-white p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 shadow-sm"><h4 class="font-bold text-accent-blue text-sm sm:text-base">💬 LINE運用</h4><p class="text-xs text-gray-700 mt-1">比較検討中の顧客を7割クロージングしたシナリオ設計を導入。</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 不安解消セクション -->
+        <section id="reassurance" class="section-padding-sm bg-white">
+            <div class="container mx-auto px-4 sm:px-6 max-w-3xl">
+                <h2 class="section-h2 font-extrabold text-center mb-4">ご相談前の不安、解消します</h2>
+                <p class="text-xs sm:text-base text-center text-gray-700 mb-8 sm:mb-10">お問い合わせの前に、多くの方が抱える疑問に直接お答えします。</p>
+                <div class="space-y-6">
+                    <div class="bg-gray-50 p-4 sm:p-6 rounded-xl border-l-4 border-blue-500">
+                        <h3 class="font-bold text-base sm:text-lg text-gray-800">Q. 本当に成果は出るのでしょうか？</h3>
+                        <p class="text-xs sm:text-sm text-gray-700 mt-2 leading-relaxed"> 
+                            <span class="font-bold text-accent-blue">A.</span> はい、ただし「必ず」とは断言しません。なぜなら成果は二人三脚で作り上げるものだからです。私はあなたのビジネスの「現場」に深く入り込み、本質的な価値を見つけ出し、それを「伝わる形」にするプロです。あなたの情熱と私の戦略が合わさった時、初めてこのページにあるような成果が生まれます。まずは無料相談で、その可能性を一緒に探りませんか？
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-4 sm:p-6 rounded-xl border-l-4 border-blue-500">
+                        <h3 class="font-bold text-base sm:text-lg text-gray-800">Q. 相談したら、しつこく営業されませんか？</h3>
+                        <p class="text-xs sm:text-sm text-gray-700 mt-2 leading-relaxed"> 
+                            <span class="font-bold text-accent-blue">A.</span> 一切いたしません。私がご新規の対応を「月8社様限定」としているのは、一件一件に全力を注ぎたいからです。無理な営業に時間を使うくらいなら、今のお客様の成果を1%でも上げるために頭を使いたい。それが私のスタンスです。ご安心ください。
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-4 sm:p-6 rounded-xl border-l-4 border-blue-500">
+                        <h3 class="font-bold text-base sm:text-lg text-gray-800">Q. 地方の小さな会社でも大丈夫ですか？</h3>
+                        <p class="text-xs sm:text-sm text-gray-700 mt-2 leading-relaxed"> 
+                            <span class="font-bold text-accent-blue">A.</span> もちろんです。むしろ、そういった情熱ある地方の企業様こそ、私の力が最も活きる場所だと信じています。広島の不用品回収業者様も、沖縄の飲食店様も、最初は同じ不安を抱えていました。大切なのは会社の規模ではなく、「本気で現状を変えたい」という想いです。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section-padding-sm bg-gray-50 border-t">
+            <div class="container mx-auto px-4 sm:px-6 max-w-3xl">
+                <h2 class="section-h2 font-extrabold text-center mb-8 sm:mb-10">よくあるご質問</h2>
+                <div class="space-y-3 sm:space-y-4">
+                    <details class="bg-white p-3 sm:p-4 rounded-lg cursor-pointer border" open>
+                        <summary class="flex justify-between items-center font-bold text-sm sm:text-base md:text-lg">
+                            相談だけでも本当に無料ですか？
+                            <span class="arrow-down transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            </span>
+                        </summary>
+                        <p class="text-gray-700 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t text-xs sm:text-sm md:text-base leading-relaxed">はい、もちろんです。初回のご相談は完全に無料です。ただし、一件一件のご相談にしっかりと向き合うため、ご新規の対応は<strong class="text-alert-red">月に8社様まで</strong>とさせていただいております。そのため、無理な営業活動にリソースを割くことはなく、ご相談後のしつこい連絡なども一切いたしません。ご安心の上、まずはお気軽にご連絡ください。</p>
+                    </details>
+                     <details class="bg-white p-3 sm:p-4 rounded-lg cursor-pointer border">
+                        <summary class="flex justify-between items-center font-bold text-sm sm:text-base md:text-lg">
+                            どのような業種でも対応可能ですか？
+                            <span class="arrow-down transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            </span>
+                        </summary>
+                        <p class="text-gray-700 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t text-xs sm:text-sm md:text-base leading-relaxed">はい。店舗ビジネス、オンラインサービス、BtoB、BtoC問わず、様々な業種での実績がございます。なぜなら、小手先のテクニックではなく、時代に応じて変化するアルゴリズムの「根源的なロジック」を把握しているからです。この本質を捉えることで、どのような業種でも成果に繋げることが可能です。ただし、専門性と誠実なサービス提供を担保するため、一部お断りさせていただく業種もございます。※特にYMYL（Your Money or your Life）に関わる商品やサービスなど。</p>
+                    </details>
+                    <details class="bg-white p-3 sm:p-4 rounded-lg cursor-pointer border">
+                        <summary class="flex justify-between items-center font-bold text-sm sm:text-base md:text-lg">
+                            契約期間や料金について教えてください。
+                            <span class="arrow-down transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            </span>
+                        </summary>
+                        <p class="text-gray-700 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t text-xs sm:text-sm md:text-base leading-relaxed">お客様の状況や目標に応じて、最適なプランをご提案させていただきます。LP制作のみの単発契約から、Googleマップ運用や広告運用を含めた月額契約まで柔軟に対応可能です。無料相談の際に、詳細な料金体系をご説明いたします。</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta-final" class="section-padding-sm bg-white border-t">
+            <div class="container mx-auto px-4 sm:px-6 max-w-4xl text-center">
+                <div class="bg-gray-50 p-4 sm:p-6 md:p-8 rounded-2xl shadow-xl border">
+                    <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-center mb-4 sm:mb-6">ご相談から施策開始までの流れ</h3>
+                    <div class="flex flex-col md:flex-row justify-center items-center text-left space-y-3 sm:space-y-4 md:space-y-0 md:space-x-8">
+                        <div class="flex items-center"><span class="bg-accent-blue text-white rounded-full w-6 h-6 sm:w-8 sm:h-8 text-center flex items-center justify-center font-bold text-sm sm:text-lg mr-2 sm:mr-3 flex-shrink-0">1</span><div><h4 class="font-bold text-sm sm:text-base">無料相談</h4><p class="text-xs sm:text-sm text-gray-600">現状と目標のヒアリング</p></div></div>
+                        <div class="text-gray-300 text-xl sm:text-2xl hidden md:block">&rarr;</div>
+                        <div class="flex items-center"><span class="bg-accent-blue text-white rounded-full w-6 h-6 sm:w-8 sm:h-8 text-center flex items-center justify-center font-bold text-sm sm:text-lg mr-2 sm:mr-3 flex-shrink-0">2</span><div><h4 class="font-bold text-sm sm:text-base">ご提案・お見積り</h4><p class="text-xs sm:text-sm text-gray-600">最適な戦略と料金のご提示</p></div></div>
+                        <div class="text-gray-300 text-xl sm:text-2xl hidden md:block">&rarr;</div>
+                        <div class="flex items-center"><span class="bg-accent-blue text-white rounded-full w-6 h-6 sm:w-8 sm:h-8 text-center flex items-center justify-center font-bold text-sm sm:text-lg mr-2 sm:mr-3 flex-shrink-0">3</span><div><h4 class="font-bold text-sm sm:text-base">施策開始</h4><p class="text-xs sm:text-sm text-gray-600">契約後、最短3営業日で開始</p></div></div>
+                    </div>
+                </div>
+
+                <div class="mt-8 sm:mt-12">
+                    <p class="text-lg sm:text-2xl md:text-3xl font-black text-[#1F2937] mb-6 leading-tight">
+                        <span class="text-alert-red">「伝わらない」</span>を<span class="rainbow-text">「伝わる」に変える</span>。<br>その瞬間、ビジネスは動き出します。
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto">
+                        <div class="bg-white p-4 rounded-xl border-2 border-blue-400 shadow-lg">
+                            <p class="text-sm font-bold text-gray-700">今すぐ課題を解決したい方へ</p>
+                            <a href="tel:08062107337" class="cta-button text-base sm:text-lg px-6 py-3 rounded-full shadow-lg font-bold inline-flex items-center justify-center w-full mt-2">📞 <span class="ml-2">電話で無料相談</span></a>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-2 border-blue-400 shadow-lg">
+                            <p class="text-sm font-bold text-gray-700">まずは気軽に質問したい方へ</p>
+                            <a href="https://line.me/ti/p/dkZevEFTzz" class="cta-button-sub text-base sm:text-lg px-6 py-3 rounded-full shadow-lg font-bold inline-flex items-center justify-center w-full mt-2">💬 <span class="ml-2">LINEで質問する</span></a>
+                        </div>
+                    </div>
+                     <p class="text-xs sm:text-sm text-gray-700 mt-6 leading-relaxed">課題の整理だけでも、きっとお役に立てます。まずはお気軽にご相談ください。<br>無理な営業は一切いたしませんのでご安心ください。</p>
+                     <p class="text-sm sm:text-base font-bold text-gray-800 mt-4">ご新規の対応は<strong class="text-alert-red">月に8社様まで</strong>とさせていただいております。</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-white py-4 sm:py-6 border-t border-gray-300">
+            <div class="container mx-auto px-4 sm:px-6 text-center">
+                <p class="text-base sm:text-lg md:text-xl font-black text-gray-900 mb-3 sm:mb-4">「伝える力で、<span class="rainbow-text">未来</span>を変える。」</p>
+                <p class="text-xs sm:text-sm font-semibold text-[#1F2937]">高橋 七海王（Takahashi Namio）</p>
+                <p class="text-[10px] sm:text-xs text-gray-600 mt-3 sm:mt-4">© 2025 Takahashi Namio — All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // [提案①] ハンバーガーメニューのロジック
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuButton && mobileMenu) {
+                menuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                // メニュー内のリンクをクリックしたらメニューを閉じる
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // [追加] ヘッダーのスクロールアニメーション
+            const header = document.querySelector('header');
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                });
+            }
+            // Chart.js initialization
+            const ctx = document.getElementById('cpaChart');
+            if (ctx) {
+                const gradientBlue = ctx.getContext('2d').createLinearGradient(0, 0, 0, 350);
+                gradientBlue.addColorStop(0, 'rgba(15, 23, 42, 0.8)');
+                gradientBlue.addColorStop(1, 'rgba(15, 23, 42, 0.3)');
+
+                const gradientGray = ctx.getContext('2d').createLinearGradient(0, 0, 0, 350);
+                gradientGray.addColorStop(0, 'rgba(15, 23, 42, 0.4)');
+                gradientGray.addColorStop(1, 'rgba(15, 23, 42, 0.1)');
+
+                // レスポンシブ対応: モバイルでフォントサイズを小さく
+                const isMobile = window.innerWidth < 640;
+                const titleFontSize = isMobile ? 14 : 18;
+                const axisLabelFontSize = isMobile ? 10 : 12;
+                const tickFontSize = isMobile ? 10 : 14;
+                const tooltipTitleFontSize = isMobile ? 12 : 14;
+                const tooltipBodyFontSize = isMobile ? 10 : 12;
+
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['改善前', '改善後'],
+                        datasets: [{
+                            label: 'CPA（顧客獲得単価）',
+                            data: [8960, 2865],
+                            backgroundColor: [gradientGray, gradientBlue],
+                            borderColor: ['rgba(15, 23, 42, 0)', 'rgba(15, 23, 42, 0)'],
+                            borderWidth: 2,
+                            borderRadius: 8,
+                            barPercentage: 0.5,
+                            categoryPercentage: 0.6,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            title: {
+                                display: true,
+                                text: 'CPA（顧客獲得単価）の推移',
+                                font: {
+                                    size: titleFontSize,
+                                    weight: 'bold',
+                                    family: "'Inter', 'Noto Sans JP', sans-serif"
+                                },
+                                color: '#0f172a',
+                                padding: { bottom: 15 }
+                            },
+                            tooltip: {
+                                enabled: true,
+                                backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                                titleFont: { size: tooltipTitleFontSize, weight: 'bold' },
+                                bodyFont: { size: tooltipBodyFontSize },
+                                cornerRadius: 6,
+                                padding: 10,
+                                displayColors: false,
+                                callbacks: { label: (context) => `費用: ¥${context.parsed.y.toLocaleString()}` }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(15, 23, 42, 0.1)',
+                                    drawBorder: false,
+                                },
+                                ticks: {
+                                    color: 'rgba(15, 23, 42, 0.8)',
+                                    font: { size: axisLabelFontSize },
+                                    callback: (value) => '¥' + value.toLocaleString()
+                                }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: {
+                                    color: 'rgba(15, 23, 42, 0.8)',
+                                    font: { size: tickFontSize, weight: '600' }
+                                }
+                            }
+                        },
+                        animation: { duration: 1200, easing: 'easeInOutQuart' }
+                    }
+                });
+            }
+
+            // カウントアップ/ダウンアニメーション
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counters = entry.target.querySelectorAll('.counter');
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const start = +counter.getAttribute('data-start') || 0;
+                            const prefix = counter.getAttribute('data-prefix') || '';
+                            const suffix = counter.getAttribute('data-suffix') || '';
+                            const progressFill = counter.closest('dd')?.querySelector('.progress-bar-fill');
+
+                            const updateProgress = (value) => {
+                                if (!progressFill) return;
+                                let ratio = 0;
+                                if (start < target) {
+                                    const capped = target === 0 ? 0 : Math.min(value, target);
+                                    ratio = target === 0 ? 0 : (capped / target) * 100;
+                                } else if (start > target) {
+                                    const totalDelta = Math.max(start - target, 1);
+                                    const progress = start - Math.max(value, target);
+                                    ratio = (progress / totalDelta) * 100;
+                                } else {
+                                    ratio = 100;
+                                }
+                                progressFill.style.width = `${Math.max(0, Math.min(100, ratio))}%`;
+                            };
+
+                            counter.innerText = prefix + start.toLocaleString() + suffix;
+                            updateProgress(start);
+
+                            const animate = () => {
+                                const currentText = counter.innerText;
+                                const count = +currentText.replace(prefix, '').replace(suffix, '').replace(/,/g, '');
+
+                                if (start < target) { // Count up
+                                    const increment = Math.max(target / 150, 1);
+                                    if (count < target) {
+                                        const newCount = Math.ceil(count + increment);
+                                        counter.innerText = prefix + Math.min(newCount, target).toLocaleString() + suffix;
+                                        updateProgress(Math.min(newCount, target));
+                                        requestAnimationFrame(animate);
+                                    } else {
+                                        counter.innerText = prefix + target.toLocaleString() + suffix;
+                                        updateProgress(target);
+                                    }
+                                } else { // Count down
+                                    const decrement = Math.max((start - target) / 100, 1);
+                                    if (count > target) {
+                                        const newCount = Math.floor(count - decrement);
+                                        counter.innerText = prefix + Math.max(newCount, target).toLocaleString() + suffix;
+                                        updateProgress(Math.max(newCount, target));
+                                        requestAnimationFrame(animate);
+                                    } else {
+                                        counter.innerText = prefix + target.toLocaleString() + suffix;
+                                        updateProgress(target);
+                                    }
+                                }
+                            };
+                            setTimeout(animate, 300); // Start after a slight delay
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const countersSection = document.getElementById('animated-counters');
+            if(countersSection) {
+                counterObserver.observe(countersSection);
+            }
+
+            // トグルスイッチのロジック
+            const toggleSection = document.getElementById('toggle-section');
+            if (toggleSection) {
+                const toggles = toggleSection.querySelectorAll('input[type="checkbox"]');
+                toggles.forEach(toggle => {
+                    toggle.addEventListener('change', function() {
+                        const parent = this.closest('.flex');
+                        const beforeText = parent.querySelector('[data-before]');
+                        const afterText = parent.querySelector('[data-after]');
+
+                        if (this.checked) {
+                            beforeText.classList.add('hidden');
+                            afterText.classList.remove('hidden');
+                        } else {
+                            beforeText.classList.remove('hidden');
+                            afterText.classList.add('hidden');
+                        }
+                    });
+                });
+            }
+
+            // [提案①] 残り枠プログレスバーのロジック
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            if (progressBar && progressText) {
+                // --- [改善] ユーザーの離脱リスクを考慮し、残り枠を「2社」に固定 ---
+                const totalSlots = 8;
+                const remainingSlots = 2;
+                const filledSlots = totalSlots - remainingSlots;
+                // ----------------------------------------------------------------
+
+                const progressPercentage = (filledSlots / totalSlots) * 100;
+
+                setTimeout(() => {
+                    progressBar.style.width = progressPercentage + '%';
+                    document.getElementById('progress-fraction').innerText = `${filledSlots} / ${totalSlots} 社`;
+                    if (remainingSlots > 0) {
+                        progressText.innerHTML = `今月の相談枠は残り<span class="text-yellow-300 font-bold text-base">${remainingSlots}</span>社です。お急ぎください！`;
+                        progressText.innerHTML = `今月の相談枠は残り<span class="text-yellow-300 font-bold text-base">${remainingSlots}</span>社です。`;
+                    } else {
+                        progressText.innerHTML = `今月の相談枠は満員となりました。来月の予約をご検討ください。`;
+                    }
+                }, 500); // 0.5秒後に表示
+            }
+
+            // [提案②] 料金シミュレーターのロジック
+            const adCostInput = document.getElementById('ad-cost');
+            const simulationResultDiv = document.getElementById('simulation-result');
+            const savedAmountP = document.getElementById('saved-amount');
+            const potentialLeadsP = document.getElementById('potential-leads');
+
+            if (adCostInput && simulationResultDiv && savedAmountP && potentialLeadsP) {
+                adCostInput.addEventListener('input', function() {
+                    const cost = parseInt(this.value, 10);
+
+                    if (cost && cost > 0) {
+                        // 70%削減
+                        const savedPerMonth = cost * 0.7;
+                        const savedPerYear = savedPerMonth * 12;
+                        
+                        // CPA 2,865円で獲得できるリード数
+                        const cpa = 2865;
+                        const leads = Math.floor(savedPerMonth / cpa);
+
+                        savedAmountP.innerText = '¥' + Math.round(savedPerYear).toLocaleString();
+                        potentialLeadsP.innerText = leads.toLocaleString() + '件';
+                        simulationResultDiv.classList.remove('hidden');
+                    } else {
+                        simulationResultDiv.classList.add('hidden');
+                    }
+                });
+            }
+
+            // [追加提案] MEO成果シミュレーターのロジック
+            const meoIndustry = document.getElementById('meo-industry');
+            const meoRank = document.getElementById('meo-rank');
+            const meoPpu = document.getElementById('meo-ppu');
+            const meoResultDiv = document.getElementById('meo-simulation-result');
+            const meoImpressionsP = document.getElementById('meo-impressions');
+            const meoCallsP = document.getElementById('meo-calls');
+            const meoRevenueP = document.getElementById('meo-revenue');
+
+            const meoInputs = [meoIndustry, meoRank, meoPpu];
+
+            if (meoInputs.every(el => el) && meoResultDiv) {
+                const calculateMEO = () => {
+                    const rank = parseInt(meoRank.value, 10) || 21;
+                    const ppu = parseInt(meoPpu.value, 10) || 3500;
+                    const selectedOption = meoIndustry.options[meoIndustry.selectedIndex];
+                    const baseImp = parseInt(selectedOption.dataset.baseImp, 10);
+                    const baseCvr = parseFloat(selectedOption.dataset.baseCvr);
+
+                    if (!rank || !ppu || !baseImp || !baseCvr) {
+                        meoResultDiv.classList.add('hidden');
+                        return;
+                    }
+
+                    // 順位による表示回数の減衰率 (簡易的な対数スケール)
+                    // 1位=100%, 3位=約50%, 10位=約20%, 21位以降=約10%
+                    const rankMultiplier = rank <= 1 ? 1 : Math.max(0.1, 1 - 0.2 * Math.log(rank));
+                    
+                    // 1位になった場合の表示回数 (例: 21位以降なら約10倍に)
+                    const afterImpressions = Math.round(baseImp / rankMultiplier);
+
+                    // 1位になった場合の通話数
+                    const afterCalls = Math.round(afterImpressions * baseCvr);
+
+                    // 期待売上 (通話からの成約率を25%と仮定)
+                    const conversionToCustomerRate = 0.25;
+                    const potentialRevenue = Math.round(afterCalls * conversionToCustomerRate * ppu);
+
+                    meoImpressionsP.innerText = `約 ${afterImpressions.toLocaleString()} 回`;
+                    meoCallsP.innerText = `約 ${afterCalls.toLocaleString()} 件`;
+                    meoRevenueP.innerText = `約 ¥${potentialRevenue.toLocaleString()}`;
+
+                    meoResultDiv.classList.remove('hidden');
+                };
+
+                // イベントリスナーを設定
+                meoInputs.forEach(input => {
+                    input.addEventListener('input', calculateMEO);
+                    input.addEventListener('change', calculateMEO);
+                });
+
+                // 初期表示
+                setTimeout(calculateMEO, 500);
+            }
+
+            // [提案②] スクロールアニメーションのロジック
+            const scrollObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // [改善] スタッガードアニメーションの追加
+                        const target = entry.target;
+                        target.classList.add('is-visible');
+
+                        const staggeredItems = target.querySelectorAll('.stagger-item');
+                        staggeredItems.forEach((item, index) => {
+                            item.style.transitionDelay = `${index * 100}ms`;
+                        });
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px 0px -100px 0px' // 少し早めに発火させる
+            });
+            const revealElements = document.querySelectorAll('.scroll-reveal');
+            if(revealElements.length > 0) {
+                revealElements.forEach(el => {
+                    scrollObserver.observe(el);
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
